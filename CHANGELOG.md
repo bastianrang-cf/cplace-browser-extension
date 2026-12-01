@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.4](https://github.com/bastianrang-cf/cplace-browser-extension/compare/v1.8.3...v1.8.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update dev dependencies ([da16f95](https://github.com/bastianrang-cf/cplace-browser-extension/commit/da16f9571022c676ef0926d09703dee1efe5c351))
+
 ## [1.8.3](https://github.com/bastianrang-cf/cplace-browser-extension/compare/v1.8.2...v1.8.3) (2026-11-18)
 
 
