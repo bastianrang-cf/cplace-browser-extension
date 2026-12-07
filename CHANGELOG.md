@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.5](https://github.com/bastianrang-cf/cplace-browser-extension/compare/v1.8.4...v1.8.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** override ws to ^8.23.0 to resolve GHSA-37g9-w4hg-h9qr ([#227](https://github.com/bastianrang-cf/cplace-browser-extension/issues/227)) ([3a7c646](https://github.com/bastianrang-cf/cplace-browser-extension/commit/3a7c646589cfb56774fe3080fc7f479045225fb5))
+
 ## [1.8.4](https://github.com/bastianrang-cf/cplace-browser-extension/compare/v1.8.3...v1.8.4) (2026-12-01)
 
 
