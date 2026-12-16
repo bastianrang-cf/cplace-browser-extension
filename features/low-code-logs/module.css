@@ -219,9 +219,28 @@
   border: 1px solid var(--cplace-lcl-border);
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0,0,0,.2);
-  max-height: 400px;
+  max-height: min(400px, 60vh);
+  overflow-x: hidden;
   overflow-y: auto;
-  width: 360px;
+  width: 480px;
+  box-sizing: border-box;
+}
+/* Queued entries inside the panel are list rows, not floating cards: they must fit the
+   panel's width (no horizontal scrollbar) and drop the card chrome of live toasts. */
+#cplace-low-code-logs-stack .cplace-lcl-overflow-panel .cplace-lcl-toast {
+  width: auto;
+  border-top: none;
+  border-right: none;
+  border-bottom: 1px solid var(--cplace-lcl-border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+#cplace-low-code-logs-stack .cplace-lcl-overflow-panel .cplace-lcl-toast:last-child {
+  border-bottom: none;
+}
+#cplace-low-code-logs-stack .cplace-lcl-overflow-panel .cplace-lcl-toast-header {
+  border-radius: 0;
 }
 #cplace-low-code-logs-stack .cplace-lcl-error {
   display: inline-flex;

@@ -420,6 +420,37 @@ describe('toast rendering', () => {
     mod.revert();
   });
 
+  it('keeps an open overflow panel in sync with the queue and below the live toasts', async () => {
+    const mod = await loadMod();
+    mod.apply({ maxToasts: 2, stickyOnError: true }, { baseUrl: BASE_URL });
+    await dispatchResult({
+      logs: [
+        logEntry({ user: 'u1', message: 'a' }),
+        logEntry({ user: 'u2', message: 'b' }),
+        logEntry({ user: 'u3', message: 'c' }),
+        logEntry({ user: 'u4', message: 'd' }),
+      ],
+      total: 4,
+    });
+    document.querySelector('.cplace-lcl-overflow').click();
+    const panel = () => document.querySelector('.cplace-lcl-overflow-panel');
+    expect(panel().querySelectorAll('.cplace-lcl-toast').length).toBe(2);
+
+    // Dismissing a live toast drains one entry from the queue: the panel must drop it,
+    // and the drained toast must be inserted above the pill/panel, not after them.
+    document.querySelector('#cplace-low-code-logs-stack > .cplace-lcl-toast .cplace-lcl-close-btn').click();
+    expect(panel().querySelectorAll('.cplace-lcl-toast').length).toBe(1);
+    const stack = document.getElementById('cplace-low-code-logs-stack');
+    const kids = [...stack.children].map((c) => c.className.split(' ')[0]);
+    expect(kids).toEqual(['cplace-lcl-toast', 'cplace-lcl-toast', 'cplace-lcl-overflow', 'cplace-lcl-overflow-panel']);
+
+    // Draining the last queued entry removes both pill and panel.
+    document.querySelector('#cplace-low-code-logs-stack > .cplace-lcl-toast .cplace-lcl-close-btn').click();
+    expect(panel()).toBeNull();
+    expect(document.querySelector('.cplace-lcl-overflow')).toBeNull();
+    mod.revert();
+  });
+
   it('renders an inline stack trace for errors that include one', async () => {
     const mod = await loadMod();
     mod.apply({}, { baseUrl: BASE_URL });
