@@ -343,7 +343,9 @@ function showToast(entry, baseUrl) {
   }
   const stack = ensureStack();
   const toastEl = buildToast(entry);
-  stack.appendChild(toastEl);
+  // Keep live toasts above the overflow pill/panel, which always sit at the bottom.
+  const anchor = stack.querySelector('.cplace-lcl-overflow, .cplace-lcl-overflow-panel');
+  stack.insertBefore(toastEl, anchor);
   const timer = startDismissTimer(entry, toastEl);
   activeToasts.push({ id: entry.id, el: toastEl, timer, level: entry.level, entry });
 }
@@ -390,10 +392,15 @@ function renderOverflowPill(baseUrl) {
   const stack = document.getElementById(STACK_ID);
   if (!stack) return;
   const existing = stack.querySelector('.cplace-lcl-overflow');
+  const panel = stack.querySelector('.cplace-lcl-overflow-panel');
   if (overflowQueue.length === 0) {
     existing?.remove();
+    panel?.remove();
     return;
   }
+  // An open panel mirrors the queue: entries drained into live toasts must leave it,
+  // newly queued ones must appear.
+  if (panel) fillOverflowPanel(panel);
   if (existing) {
     existing.textContent = `+${overflowQueue.length} more`;
     return;
@@ -413,10 +420,12 @@ function openOverflowPanel() {
   if (panel) { panel.remove(); return; }
   panel = document.createElement('div');
   panel.className = 'cplace-lcl-overflow-panel';
-  for (const entry of overflowQueue) {
-    panel.appendChild(buildToast(entry, /*compact*/ true));
-  }
+  fillOverflowPanel(panel);
   stack.appendChild(panel);
+}
+
+function fillOverflowPanel(panel) {
+  panel.replaceChildren(...overflowQueue.map((entry) => buildToast(entry, /*compact*/ true)));
 }
 
 // Flags a toast whose log metadata matches the current viewer — either the
