@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.6](https://github.com/bastianrang-cf/cplace-browser-extension/compare/v1.8.5...v1.8.6) (2026-12-16)
+
+
+### Bug Fixes
+
+* **low-code-logs:** fit overflow panel to toast width and keep it in sync ([#230](https://github.com/bastianrang-cf/cplace-browser-extension/issues/230)) ([9a789e7](https://github.com/bastianrang-cf/cplace-browser-extension/commit/9a789e7c8064e3376abe0fac62fbbd14257a2940))
+
 ## [1.8.5](https://github.com/bastianrang-cf/cplace-browser-extension/compare/v1.8.4...v1.8.5) (2026-12-07)
 
 
